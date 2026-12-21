@@ -63,7 +63,7 @@
       Simulates Conway's Game of Life on a two-dimensional grid. Written in Python.
       #demo("life", 278, "Game of Life demo")
     - *#link(github + "/Gravity-and-Collision-Simulator")[Gravity and Collision Simulator]* —
-      Simulates bouncing balls using vector math and collision detection in 2D space. Written in Python.
+      Simulates gravity and elastic collisions in two dimensions. Written in Python.
       #demo("balls", 240, "Gravity and Collision Simulator demo")
   ]
 
