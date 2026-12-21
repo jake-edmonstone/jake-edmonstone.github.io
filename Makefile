@@ -5,8 +5,7 @@ HTML_LIMIT := 14336
 .PHONY: build check serve
 
 build:
-	mkdir -p _site
-	typst compile --root . --features html index.typ _site/index.html
+	python3 build.py
 	cp -R documents images robots.txt _site/
 
 check: build

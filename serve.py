@@ -7,20 +7,21 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
+from build import build
+
 
 class Preview(SimpleHTTPRequestHandler):
     def send_head(self):
         path = urlsplit(self.path).path
         if path in ("/", "/index.html"):
-            result = subprocess.run(
-                ["typst", "compile", "--root", ".", "--features", "html",
-                 "--format", "html", "index.typ", "-"],
-                capture_output=True,
-            )
-            if result.returncode:
-                self.reply(500, "text/plain", result.stderr)
+            try:
+                page = build()
+            except subprocess.CalledProcessError as error:
+                self.reply(500, "text/plain", error.stderr)
+            except ValueError as error:
+                self.reply(500, "text/plain", str(error).encode())
             else:
-                self.reply(200, "text/html", result.stdout)
+                self.reply(200, "text/html", page)
             return None
 
         if path == "/robots.txt":

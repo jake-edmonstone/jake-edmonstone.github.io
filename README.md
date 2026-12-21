@@ -1,11 +1,18 @@
 # Jake Edmonstone
 
-Edit `index.typ` to update the homepage. Typst embeds `style.css`, `demos.js`
-and the typeset equations in a single HTML file.
+Edit `index.typ` to update the homepage. Each research entry includes its
+own credits, date and links. Use ordinary Typst headings, lists and links
+for new entries. Keep section IDs stable so existing bookmarks work.
+
+`template.typ` handles HTML metadata, math rendering and the `demo` helper.
+Typst embeds `style.css`, `demos.js` and the equations in one HTML file.
+Both the preview server and production build use `build.py` to share repeated
+SVG glyphs, shorten their IDs and compact paths without rounding coordinates.
+This step uses only the Python standard library.
 
 ## Local development
 
-Use Make, Typst 0.15.1 and Python 3.9+ for the preview server.
+Use Make, Typst 0.15.1 and Python 3.9+ for builds and previews.
 Run these commands from the repository root.
 
 | Command | Purpose |
@@ -22,9 +29,6 @@ This budget excludes headers, PDFs and videos. Typst's HTML export is
 experimental, so use the same compiler version as CI.
 
 ## Publishing
-
-Choose **GitHub Actions** under **Settings → Pages → Build and deployment**
-before the first push of the Typst migration.
 
 Pull requests run `make check` without publishing. Pushes to `main` and
 manual runs on `main` deploy the checked build through GitHub Pages.
