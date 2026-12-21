@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>J</text></svg>">
   <style>
     body {
-      max-width: 48rem;
+      max-width: 70rem;
       margin: 2rem auto;
       padding: 0 1rem;
       font-family: "Times New Roman", serif;
@@ -24,6 +24,11 @@
     h3 + p { margin-top: 0; font-style: italic }
     li { margin-bottom: .5rem }
     hr { margin: 1.5rem 0 }
+    #projects ul { padding-left: 1.25rem }
+    #projects li { break-inside: avoid; margin-bottom: 1rem }
+    @media (min-width: 48rem) {
+      #projects ul { column-count: 2; column-gap: 4rem }
+    }
     video:not([hidden]) { display: block; width: 240px; max-width: 100%; height: auto; margin: .5rem 0 }
   </style>
 </head>
@@ -70,6 +75,14 @@
       <h2>Projects</h2>
       <ul>
         <li>
+          <strong><a href="https://github.com/jake-edmonstone/Sudoku-to-SAT-Reduction" target="_blank" rel="noopener noreferrer">Sudoku to SAT Reduction</a></strong> —
+          A C++ project that performs a Karp reduction from 9×9 Sudoku to SAT and decodes SAT solver assignments into solved grids.
+        </li>
+        <li>
+          <strong><a href="https://github.com/jake-edmonstone/WLP4-Compiler" target="_blank" rel="noopener noreferrer">WLP4 Compiler</a></strong> —
+          A C++ compiler for WLP4, a C-like language, that generates MIPS assembly. Includes scanning, parsing, type checking, and codegen.
+        </li>
+        <li>
           <strong><a href="https://github.com/jake-edmonstone/Chess" target="_blank" rel="noopener noreferrer">Chess</a></strong> —
           A fully functional chess game in C++ using OOP, with four difficulty levels and modular structure.
           <video muted loop playsinline width="600" height="601" aria-label="Chess demo"
@@ -77,12 +90,11 @@
           <a href="images/chess_demo.webm">Demo</a>
         </li>
         <li>
-          <strong><a href="https://github.com/jake-edmonstone/WLP4-Compiler" target="_blank" rel="noopener noreferrer">WLP4 Compiler</a></strong> —
-          A C++ compiler for WLP4, a C-like language, that generates MIPS assembly. Includes scanning, parsing, type checking, and codegen.
-        </li>
-        <li>
-          <strong><a href="https://github.com/jake-edmonstone/Sudoku-to-SAT-Reduction" target="_blank" rel="noopener noreferrer">Sudoku to SAT Reduction</a></strong> —
-          A C++ project that performs a Karp reduction from 9×9 Sudoku to SAT and decodes SAT solver assignments into solved grids.
+          <strong><a href="https://github.com/jake-edmonstone/Conway-s-Game-Of-Life" target="_blank" rel="noopener noreferrer">Game of Life</a></strong> —
+          Conway's Game of Life in Python using 2D arrays and stateful logic to evolve the grid over time.
+          <video muted loop playsinline width="600" height="346" aria-label="Game of Life demo"
+                 data-src="images/life_demo.webm" hidden></video>
+          <a href="images/life_demo.webm">Demo</a>
         </li>
         <li>
           <strong><a href="https://github.com/jake-edmonstone/Gravity-and-Collision-Simulator" target="_blank" rel="noopener noreferrer">Gravity and Collision Simulator</a></strong> —
@@ -90,13 +102,6 @@
           <video muted loop playsinline width="600" height="346" aria-label="Gravity and Collision Simulator demo"
                  data-src="images/balls_demo.webm" hidden></video>
           <a href="images/balls_demo.webm">Demo</a>
-        </li>
-        <li>
-          <strong><a href="https://github.com/jake-edmonstone/Conway-s-Game-Of-Life" target="_blank" rel="noopener noreferrer">Game of Life</a></strong> —
-          Conway's Game of Life in Python using 2D arrays and stateful logic to evolve the grid over time.
-          <video muted loop playsinline width="600" height="346" aria-label="Game of Life demo"
-                 data-src="images/life_demo.webm" hidden></video>
-          <a href="images/life_demo.webm">Demo</a>
         </li>
       </ul>
     </section>
