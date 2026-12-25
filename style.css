@@ -29,3 +29,16 @@ video:not([hidden]) { display: block; width: 240px; max-width: 100%; height: aut
 }
 span.equation > svg { font-size: 1.125rem }
 div.equation > svg { margin: 1.25rem auto; font-size: 1.35rem }
+
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; background: #161616; color: #e8e8e8 }
+  a:link { color: #8ab4f8 }
+  a:visited { color: #c58af9 }
+  section { border-color: #404040 }
+  .equation [fill="#000000"] { fill: currentColor }
+  .equation [stroke="#000000"] { stroke: currentColor }
+  video { filter: invert(91%) hue-rotate(180deg) }
+  video[data-src$="chess_demo.mp4"] {
+    filter: hue-rotate(240deg) saturate(500%) invert(91%) hue-rotate(-60deg);
+  }
+}
