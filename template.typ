@@ -7,7 +7,8 @@
   [#" "#link(url)[Demo]]
 }
 
-#let site(name, description: "", body) = {
+#let site(name, profiles, description: "", body) = {
+  let url = "https://jake.edmonstone.ca/"
   set document(title: name)
 
   // Preserve the same glyphs and spacing as the PDF notes.
@@ -25,10 +26,19 @@
       #html.meta(name: "viewport", content: "width=device-width, initial-scale=1")
       #html.title[#name]
       #html.meta(name: "description", content: description)
+      #html.link(rel: "canonical", href: url)
+      #html.script(type: "application/ld+json", json.encode((
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: name,
+        url: url,
+        affiliation: ("@type": "CollegeOrUniversity", name: "University of Waterloo"),
+        sameAs: profiles,
+      ), pretty: false))
       #for (key, value) in (
         title: name,
         description: description,
-        url: "https://jake.edmonstone.ca/",
+        url: url,
         type: "website",
       ) {
         html.elem("meta", attrs: (property: "og:" + key, content: value))

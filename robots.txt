@@ -1,4 +1,6 @@
 User-agent: *
-Disallow: /cv.pdf
-Disallow: /resume.pdf
+Disallow: /documents/cv.pdf
+Disallow: /documents/resume.pdf
 Allow: /
+
+Sitemap: https://jake.edmonstone.ca/sitemap.xml

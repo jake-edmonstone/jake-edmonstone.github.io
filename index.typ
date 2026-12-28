@@ -2,10 +2,12 @@
 
 #let name = "Jake Edmonstone"
 #let github = "https://github.com/jake-edmonstone"
+#let linkedin = "https://www.linkedin.com/in/jake-edmonstone"
 #show: site.with(
   name,
+  (github, linkedin),
   description: name
-    + " — fourth-year Pure Mathematics and Computer Science student at the University of Waterloo. Projects, course notes, and contact.",
+    + " — fourth-year Pure Mathematics and Computer Science student at the University of Waterloo. Research, projects, course notes, and contact information.",
 )
 
 #html.header(id: "about")[
@@ -15,7 +17,7 @@
 
   #link("mailto:jake@edmonstone.ca")[Email] ·
   #link(github)[GitHub] ·
-  #link("https://www.linkedin.com/in/jake-edmonstone")[LinkedIn] ·
+  #link(linkedin)[LinkedIn] ·
   #link("documents/resume.pdf")[Résumé]
 ]
 

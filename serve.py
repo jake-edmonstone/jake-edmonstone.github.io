@@ -24,7 +24,7 @@ class Preview(SimpleHTTPRequestHandler):
                 self.reply(200, "text/html", page)
             return None
 
-        if path == "/robots.txt":
+        if path in ("/robots.txt", "/sitemap.xml"):
             return super().send_head()
 
         if not path.startswith(("/images/", "/documents/")) or ".." in Path(path).parts:

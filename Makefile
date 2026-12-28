@@ -6,7 +6,7 @@ HTML_LIMIT := 14336
 
 build:
 	python3 build.py
-	cp -R documents images robots.txt _site/
+	cp -R documents images robots.txt sitemap.xml _site/
 
 check: build
 	@set -eo pipefail; \
