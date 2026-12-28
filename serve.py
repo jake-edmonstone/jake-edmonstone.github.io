@@ -13,27 +13,17 @@ from build import build
 class Preview(SimpleHTTPRequestHandler):
     def send_head(self):
         path = urlsplit(self.path).path
-        if path in ("/", "/index.html"):
-            try:
-                page = build()
-            except subprocess.CalledProcessError as error:
-                self.reply(500, "text/plain", error.stderr)
-            except ValueError as error:
-                self.reply(500, "text/plain", str(error).encode())
-            else:
-                self.reply(200, "text/html", page)
-            return None
+        if path in ("/", "/index.html", "/404.html"):
+            return self.render("404.typ" if path == "/404.html" else "index.typ", 200)
 
         if path in ("/robots.txt", "/sitemap.xml"):
             return super().send_head()
 
         if not path.startswith(("/images/", "/documents/")) or ".." in Path(path).parts:
-            self.send_error(404)
-            return None
+            return self.render("404.typ", 404)
         file = Path(self.translate_path(self.path))
         if not file.is_file() or not file.resolve().is_relative_to(Path(path.split("/")[1]).resolve()):
-            self.send_error(404)
-            return None
+            return self.render("404.typ", 404)
 
         # Safari requests MP4 byte ranges during playback and seeking.
         match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
@@ -50,6 +40,17 @@ class Preview(SimpleHTTPRequestHandler):
                            f"bytes {start}-{end}/{size}")
             return None
         return super().send_head()
+
+    def render(self, source, status):
+        try:
+            page = build(source)
+        except subprocess.CalledProcessError as error:
+            self.reply(500, "text/plain", error.stderr)
+        except ValueError as error:
+            self.reply(500, "text/plain", str(error).encode())
+        else:
+            self.reply(status, "text/html", page)
+        return None
 
     def reply(self, status, mime, data, byte_range=None):
         self.send_response(status)

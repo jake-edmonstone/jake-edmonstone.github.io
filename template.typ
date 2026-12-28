@@ -1,3 +1,12 @@
+#let page-head(title, extra: none) = html.head[
+  #html.meta(charset: "utf-8")
+  #html.meta(name: "viewport", content: "width=device-width, initial-scale=1")
+  #html.title[#title]
+  #extra
+  #html.link(rel: "icon", href: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 3H7V4H6V10Q6 14 3 14Q0 14 0 11H2Q2 13 3 13Q4 13 4 10V4H3ZM8 3H15V6H14V4H11V7H13V6H14V9H13V8H11V12H14V10H15V13H8V12H9V4H8Z'/></svg>")
+  #html.style(read("style.css"))
+]
+
 #let demo(name, height, description) = {
   let url = "images/" + name + "_demo.mp4"
   html.elem("video", attrs: (
@@ -21,10 +30,7 @@
     html.elem(wrap, attrs: (class: "equation", aria-hidden: "true"), drawing)
   }
   html.html(lang: "en")[
-    #html.head[
-      #html.meta(charset: "utf-8")
-      #html.meta(name: "viewport", content: "width=device-width, initial-scale=1")
-      #html.title[#name]
+    #page-head(name, extra: [
       #html.meta(name: "description", content: description)
       #html.link(rel: "canonical", href: url)
       #html.script(type: "application/ld+json", json.encode((
@@ -43,9 +49,7 @@
       ) {
         html.elem("meta", attrs: (property: "og:" + key, content: value))
       }
-      #html.link(rel: "icon", href: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>J</text></svg>")
-      #html.style(read("style.css"))
-    ]
+    ])
     #html.body[
       #body
       #html.script(read("demos.js"))

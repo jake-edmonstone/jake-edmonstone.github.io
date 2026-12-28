@@ -1,4 +1,4 @@
-"""Compile the homepage and share Typst's inline SVG glyphs across equations."""
+"""Compile the site and share Typst's inline SVG glyphs across equations."""
 
 from pathlib import Path
 import re
@@ -57,10 +57,10 @@ def optimize(html):
     return SVG.sub(equation, html)
 
 
-def build(*, show_warnings=False):
+def build(source="index.typ", *, show_warnings=False):
     result = subprocess.run([
         "typst", "compile", "--root", ".", "--features", "html",
-        "--format", "html", "index.typ", "-",
+        "--format", "html", source, "-",
     ], capture_output=True, check=True)
     if show_warnings:
         sys.stderr.buffer.write(result.stderr)
@@ -70,8 +70,10 @@ def build(*, show_warnings=False):
 if __name__ == "__main__":
     try:
         page = build(show_warnings=True)
+        missing = build("404.typ", show_warnings=True)
     except subprocess.CalledProcessError as error:
         sys.stderr.buffer.write(error.stderr)
         sys.exit(error.returncode)
     Path("_site").mkdir(exist_ok=True)
     Path("_site/index.html").write_bytes(page)
+    Path("_site/404.html").write_bytes(missing)
