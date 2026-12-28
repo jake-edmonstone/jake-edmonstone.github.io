@@ -28,7 +28,7 @@
       #for (key, value) in (
         title: name,
         description: description,
-        url: "https://jake-edmonstone.github.io/",
+        url: "https://jake.edmonstone.ca/",
         type: "website",
       ) {
         html.elem("meta", attrs: (property: "og:" + key, content: value))

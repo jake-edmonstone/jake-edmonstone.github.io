@@ -13,7 +13,7 @@
 
   Hi, I'm #name, a fourth-year pure mathematics and computer science student at the University of Waterloo.
 
-  #link("mailto:jbedmons@uwaterloo.ca")[Email] ·
+  #link("mailto:jake@edmonstone.ca")[Email] ·
   #link(github)[GitHub] ·
   #link("https://www.linkedin.com/in/jake-edmonstone")[LinkedIn] ·
   #link("documents/resume.pdf")[Résumé]
