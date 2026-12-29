@@ -17,7 +17,8 @@
 }
 
 #let site(name, profiles, description: "", body) = {
-  let url = "https://jake.edmonstone.ca/"
+  let domain = "jake.edmonstone.ca"
+  let url = "https://" + domain + "/"
   set document(title: name)
 
   // Preserve the same glyphs and spacing as the PDF notes.
@@ -35,6 +36,13 @@
       #html.link(rel: "canonical", href: url)
       #html.script(type: "application/ld+json", json.encode((
         "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: name,
+        alternateName: domain,
+        url: url,
+      ), pretty: false))
+      #html.script(type: "application/ld+json", json.encode((
+        "@context": "https://schema.org",
         "@type": "Person",
         name: name,
         url: url,
@@ -42,6 +50,7 @@
         sameAs: profiles,
       ), pretty: false))
       #for (key, value) in (
+        site_name: name,
         title: name,
         description: description,
         url: url,
