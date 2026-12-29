@@ -3,7 +3,7 @@
   #html.meta(name: "viewport", content: "width=device-width, initial-scale=1")
   #html.title[#title]
   #extra
-  #html.link(rel: "icon", href: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 3H7V4H6V10Q6 14 3 14Q0 14 0 11H2Q2 13 3 13Q4 13 4 10V4H3ZM8 3H15V6H14V4H11V7H13V6H14V9H13V8H11V12H14V10H15V13H8V12H9V4H8Z'/></svg>")
+  #html.link(rel: "icon", href: "/images/favicon.png", type: "image/png")
   #html.style(read("style.css"))
 ]
 
