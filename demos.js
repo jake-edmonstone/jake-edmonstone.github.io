@@ -1,10 +1,9 @@
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const videos = document.querySelectorAll("video");
-const threshold = 0.25;
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     const video = entry.target;
-    if (entry.intersectionRatio < threshold || video.hidden) {
+    if (!entry.isIntersecting || video.hidden) {
       video.pause();
       continue;
     }
@@ -13,7 +12,7 @@ const observer = new IntersectionObserver(entries => {
       if (error.name !== "AbortError") video.nextElementSibling.hidden = false;
     });
   }
-}, { threshold });
+});
 
 function updateDemos() {
   observer.disconnect();
